@@ -12,6 +12,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 command -v curl >/dev/null || { echo "Missing dependency: curl" >&2; exit 1; }
 command -v zstd >/dev/null || { echo "Missing dependency: zstd" >&2; exit 1; }
+command -v xz >/dev/null || { echo "Missing dependency: xz" >&2; exit 1; }
 command -v sha256sum >/dev/null || { echo "Missing dependency: sha256sum" >&2; exit 1; }
 command -v tar >/dev/null || { echo "Missing dependency: tar" >&2; exit 1; }
 
@@ -88,9 +89,10 @@ cat > "$PAYLOAD/runtime-manifest.json" <<'JSON'
 JSON
 
 mkdir -p "$OUT_DIR"
+OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 (
   cd "$WORK"
-  find "$BUNDLE" -type f -print0 | sort -z | xargs -0 sha256sum > "$BUNDLE/SHA256SUMS"
+  find "$BUNDLE" -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > "$BUNDLE/SHA256SUMS"
   tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner \
     -cf - "$BUNDLE" | zstd -T0 -19 -o "$OUT_DIR/$BUNDLE.tar.zst"
 )
