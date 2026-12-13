@@ -44,6 +44,8 @@ download "https://downloads.gamenative.app/proton-11.0-2-x86_64-11.wcp" \
   "$PAYLOAD/components/proton-11.0-2-x86_64-11.wcp"
 download "https://downloads.gamenative.app/box64-0.4.4.wcp" \
   "$PAYLOAD/components/box64-0.4.4.wcp"
+download "https://downloads.gamenative.app/Wowbox64-0.4.4.wcp" \
+  "$PAYLOAD/components/wowbox64-0.4.4.wcp"
 
 # Core GameNative image/container payload. Keep the source archives intact so
 # the existing GameNative extraction code can consume them without repacking.
@@ -70,18 +72,19 @@ cat > "$PAYLOAD/runtime-manifest.json" <<'JSON'
     "host": "Android ARM64 / Bionic",
     "gpu": "Mali Vulkan wrapper",
     "compatibility": "Proton 11 x86-64",
-    "translator": "Box64 0.4.4",
+    "translator": "Box64 0.4.4 + WOWBox64 0.4.4",
     "excluded": ["FEXCore", "ARM64EC Proton", "Adreno/Turnip drivers", "launcher UI"]
   },
   "components": {
     "proton": "11.0-2 x86-64 (GameNative package revision 11)",
     "box64": "0.4.4",
+    "wowbox64": "0.4.4 (32-bit x86 guest support)",
     "dxvk": "2.7.1",
     "graphics": "wrapper-gamenative + Vulkan wrapper"
   },
   "notes": [
     "This archive contains runtime payloads only, not the GameNative Android host engine or APK.",
-    "The Proton and Box64 .wcp packages remain intact for the existing GameNative Contents Manager.",
+    "The Proton, Box64, and WOWBox64 .wcp packages remain intact for the existing GameNative Contents Manager.",
     "Repository .tzst/.tar.xz assets are copied unchanged; they are already compressed archives.",
     "This is a component bundle, not a standalone executable runtime."
   ]
